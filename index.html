@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сведения об организации - [Название вашей организации]</title>
+    <style>
+        /* === СТИЛИ (CSS) === */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #fff;
+            transition: all 0.3s ease;
+        }
+        header, nav, main, footer {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { background: #f4f4f4; text-align: center; }
+        nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; background: #333; margin: 0; }
+        nav li { margin: 5px; }
+        nav a { color: white; text-decoration: none; padding: 10px 15px; display: block; }
+        nav a:hover { background: #555; }
+        section { margin-bottom: 40px; border-bottom: 1px solid #ddd; padding-bottom: 20px; }
+        h2 { color: #0056b3; border-bottom: 2px solid #0056b3; padding-bottom: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; text-align: left; border: 1px solid #ddd; }
+        th { background: #f9f9f9; }
+        footer { text-align: center; background: #f4f4f4; margin-top: 40px; }
+
+        /* Панель доступности */
+        .accessibility-panel {
+            background: #0056b3;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .access-btn {
+            background: white;
+            color: #0056b3;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        .access-controls {
+            margin-top: 10px;
+            background: #004494;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        .access-controls button {
+            margin: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        .access-controls span {
+            margin-right: 10px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* === СТИЛИ ДЛЯ СЛАБОВИДЯЩИХ === */
+        body.font-large { font-size: 1.25em; }
+        body.font-xlarge { font-size: 1.5em; }
+
+        body.theme-bw { background: #fff !important; color: #000 !important; }
+        body.theme-bw a, body.theme-bw h2, body.theme-bw th, body.theme-bw nav a { color: #000 !important; }
+        body.theme-bw nav ul, body.theme-bw header, body.theme-bw footer { background: #fff !important; color: #000; border: 1px solid #000; }
+        body.theme-bw nav a { border: 1px solid #000; }
+        body.theme-bw th { background: #eee !important; }
+
+        body.theme-by { background: #000 !important; color: #ff0 !important; }
+        body.theme-by a, body.theme-by h2, body.theme-by th, body.theme-by nav a { color: #ff0 !important; }
+        body.theme-by nav ul, body.theme-by header, body.theme-by footer { background: #000 !important; color: #ff0; border: 1px solid #ff0; }
+        body.theme-by nav a { border: 1px solid #ff0; }
+        body.theme-by th { background: #222 !important; }
+
+        body.theme-bg { background: #000 !important; color: #0f0 !important; }
+        body.theme-bg a, body.theme-bg h2, body.theme-bg th, body.theme-bg nav a { color: #0f0 !important; }
+        body.theme-bg nav ul, body.theme-bg header, body.theme-bg footer { background: #000 !important; color: #0f0; border: 1px solid #0f0; }
+        body.theme-bg nav a { border: 1px solid #0f0; }
+        body.theme-bg th { background: #222 !important; }
+
+        body.hide-images img { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- ПАНЕЛЬ ДЛЯ СЛАБОВИДЯЩИХ -->
+    <div class="accessibility-panel" id="accessPanel">
+        <button class="access-btn" onclick="togglePanel()">👁 Версия для слабовидящих</button>
+        <div class="access-controls" id="accessControls">
+            <span>Размер шрифта:</span>
+            <button onclick="changeFontSize(1)">А</button>
+            <button onclick="changeFontSize(1.2)">А+</button>
+            <button onclick="changeFontSize(1.5)">А++</button>
+            
+            <span>Цвет:</span>
+            <button onclick="changeTheme('bw')">Ч/Б</button>
+            <button onclick="changeTheme('by')">Ч/Ж</button>
+            <button onclick="changeTheme('bg')">Ч/З</button>
+            <button onclick="changeTheme('default')">Обычная</button>
+            
+            <span>Изображения:</span>
+            <button onclick="toggleImages()">Вкл/Выкл</button>
+            
+            <button onclick="resetAccessibility()">Сбросить</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>Некоммерческое экспертное партнерство Дальнего Востока</h1>
+        <p>(НЭП ДВ)</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#info">Сведения</a></li>
+            <li><a href="#license">Лицензия</a></li>
+            <li><a href="#programs">Программы</a></li>
+            <li><a href="#teachers">Педагоги</a></li>
+            <li><a href="#facilities">Обеспечение</a></li>
+            <li><a href="#conditions">Условия (ОВЗ)</a></li>
+            <li><a href="#cost">Стоимость</a></li>
+            <li><a href="#selfcheck">Самообследование</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- 1. Сведения об организации -->
+        <section id="info">
+            <h2>Сведения об организации</h2>
+            <p><strong>Полное наименование:</strong> Некоммерческое экспертное партнерство Дальнего Востока</p>
+            <p><strong>Сокращенное наименование:</strong>НЭП ДВ</p>
+            <p><strong>Адрес местонахождения:</strong> 690090, Приморский край, г. Владивосток, ул. Алеутская, 11, оф. 1118</p>
+            <p><strong>Режим и график работы:</strong> Пн-Пт с 09:00 до 18:00, Сб-Вс - выходной</p>
+            <p><strong>ФИО руководителя:</strong>Волошко Анатолий Иванович</p>
+        </section>
+
+        <!-- 2. Лицензия -->
+        <section id="license">
+            <h2>Лицензия на образовательную деятельность</h2>
+            <p><strong>Серия, номер:</strong>248</p>
+            <p><strong>Кем выдана:</strong>Департамент образования и науки Приморского края</p>
+            <p><strong>Дата выдачи:</strong>10.11.2015, <strong>Срок действия:</strong> Бессрочно</p>
+            <p><strong>Приложения к лицензии:</strong> 
+               <a href="license.pdf" target="_blank">Скачать скан-копию лицензии с приложениями (PDF)</a>
+            </p>
+        </section>
+
+        <!-- 3. Образовательные программы -->
+        <section id="programs">
+            <h2>Образовательные программы</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Наименование программы</th>
+                        <th>Уровень образования</th>
+                        <th>Форма обучения</th>
+                        <th>Срок обучения</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Государственное и муниципальное управление</td>
+                        <td>Дополнительное профессиональное</td>
+                        <td>Заочная, с применением ДОТ</td>
+                        <td>520 часов / 13 недель</td>
+                    </tr>
+                        <td>Бухгалтерский учет и налогообложение</td>
+                        <td>Дополнительное профессиональное</td>
+                        <td>Заочная, с применением ДОТ</td>
+                        <td>520 часов / 13 недель</td>
+                    </tr>
+                        <td>Педагог профессионального обучения, профессионального образования и дополнительного профессионального образования</td>
+                        <td>Дополнительное профессиональное</td>
+                        <td>Заочная, с применением ДОТ</td>
+                        <td>520 часов / 13 недель</td>
+                    </tr>
+                        <td>Педагог дополнительного образования детей и взрослых</td>
+                        <td>Дополнительное профессиональное</td>
+                        <td>Заочная, с применением ДОТ</td>
+                        <td>520 часов / 13 недель</td>
+                    </tr>
+                        <td>Организация деятельности по воспитательной работе с группой обучающихся в условиях общежития</td>
+                        <td>Дополнительное профессиональное</td>
+                        <td>Заочная, с применением ДОТ</td>
+                        <td>520 часов / 13 недель</td>                   
+                    </tr>
+                        <td>Теория и методика физической культуры и спортивной тренировки</td>
+                        <td>Дополнительное профессиональное</td>
+                        <td>Заочная, с применением ДОТ</td>
+                        <td>520 часов / 13 недель</td>
+                    </tr>
+                        <td>Эксперт по техническому контролю и диагностике автомототранспортных средств</td>
+                        <td>Дополнительное профессиональное</td>
+                        <td>Заочная, с применением ДОТ</td>
+                        <td>254 часов / 7 недель</td>               
+               </tbody>
+            </table>
+        </section>
+
+        <!-- 4. Педагогические работники -->
+        <section id="teachers">
+            <h2>Педагогические работники</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ФИО</th>
+                        <th>Должность</th>
+                        <th>Уровень образования</th>
+                        <th>Квалификация</th>
+                        <th>Опыт работы (лет)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                     <tr>
+                        <td>Волошко Анатолий Иванович</td>
+                        <td>Преподаватель</td>
+                        <td>Высшее Кандидат юридических наук</td>
+                        <td>Педагог</td>
+                        <td>37</td>
+                    <tr>
+                        <td>Афанасьев Андрей Анатольевич</td>
+                        <td>Преподаватель</td>
+                        <td>Высшее</td>
+                        <td>Педагог</td>
+                        <td>35</td>
+                    </tr>
+                        <td>Богачук Андрей Павлович</td>
+                        <td>Преподаватель</td>
+                        <td>Высшее</td>
+                        <td>Педагог</td>
+                        <td>21</td>
+                    </tr>
+                        <td>Степанов Олег Павлович</td>
+                        <td>Преподаватель</td>
+                        <td>Высшее</td>
+                        <td>Педагог</td>
+                        <td>37</td>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 5. Материально-техническое обеспечение -->
+        <section id="facilities">
+            <h2>Материально-техническое обеспечение</h2>
+            <p>Обучение проводится в помещениях, соответствующих санитарным и противопожарным нормам.</p>
+            <ul>
+                <li>Учебный класс на [10] рабочих мест, оснащенный ПК.</li>
+                <li>Мультимедийное оборудование (проектор, экран).</li>
+                <li>Доступ к сети Интернет.</li>
+                <li>Библиотечно-информационное обеспечение (доступ к ЭБС [Юрайт]).</li>
+            </ul>
+        </section>
+
+        <!-- 6. Условия обучения (в т.ч. для ОВЗ) -->
+        <section id="conditions">
+            <h2>Условия обучения, в том числе для лиц с ОВЗ и инвалидов</h2>
+            <p>Специальные условия для обучения инвалидов и лиц с ограниченными возможностями здоровья:</p>
+            <ul>
+                <li>Наличие пандуса на входе в здание.</li>
+                <li>Расширенные дверные проемы.</li>
+                <li>Возможность предоставления адаптивных образовательных программ.</li>
+                <li>Предоставление учебных материалов в формате, доступном для лиц с нарушениями зрения (увеличенный шрифт, аудиоформат).</li>
+            </ul>
+        </section>
+
+        <!-- 7. Стоимость -->
+        <section id="cost">
+            <h2>Стоимость образовательных услуг</h2>
+            <p>Обучение осуществляется на возмездной основе.</p>
+            <table>
+                <tr>
+                    <th>Наименование программы</th>
+                    <th>Стоимость для физ. лиц (руб.)</th>
+                    <th>Стоимость для юр. лиц (руб.)</th>
+                </tr>
+                <tr>
+                    <td>Государственное и муниципальное управление</td>
+                    <td>12 000</td>
+                    <td>15 000</td>
+                </tr>
+                    <td>Бухгалтерский учет и налогообложение</td>
+                    <td>12 000</td>
+                    <td>15 000</td>
+                </tr>
+                    <td>Педагог профессионального обучения, профессионального образования и дополнительного профессионального образования</td>
+                    <td>12 000</td>
+                    <td>15 000</td>
+                </tr>
+                    <td>Педагог дополнительного образования детей и взрослых</td>
+                    <td>12 000</td>
+                    <td>15 000</td>
+                </tr>
+                    <td>Организация деятельности по воспитательной работе с группой обучающихся в условиях общежития</td>
+                    <td>12 000</td>
+                    <td>15 000</td> 
+                </tr>
+                    <td>Теория и методика физической культуры и спортивной тренировки</td>
+                    <td>12 000</td>
+                    <td>15 000</td>
+                </tr>
+                    <td>Эксперт по техническому контролю и диагностике автомототранспортных средств</td>
+                    <td>8 000</td>
+                    <td>10 000</td>
+            </table>
+        </section>
+
+        <!-- 8. Самообследование -->
+        <section id="selfcheck">
+            <h2>Результаты самообследования</h2>
+            <p>Отчет о результатах самообследования за [2025] год:</p>
+            <p><a href="otchet.pdf" target="_blank">Скачать отчет (PDF)</a></p>
+        </section>
+
+        <!-- 9. Контакты и обратная связь -->
+        <section id="contacts">
+            <h2>Контактная информация и обратная связь</h2>
+            <p><strong>Телефон:</strong> <a href="tel:+7(423)2555351">+7(423)2555351</a></p>
+            <p><strong>Email:</strong> <a href="mailto:nepdv@mail.ru">nepdv@mail.ru</a></p>
+            <p><strong>Адрес для почтовых обращений:</strong> [690090, Приморский край, г. Владивосток, ул. Алеутская, 11, оф. 1118, Некоммерческое экспертное партнерство Дальнего Востока]</p>
+            <p><strong>График приема обращений:</strong> Пн-Чт 10:00-17:00, Пт 10:00-16:00</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 [Некоммерческое экспертное партнерство Дальнего Востока]. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // === СКРИПТЫ (JS) ===
+        function togglePanel() {
+            var controls = document.getElementById('accessControls');
+            controls.style.display = controls.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function changeFontSize(size) {
+            document.body.classList.remove('font-large', 'font-xlarge');
+            if (size === 1.2) document.body.classList.add('font-large');
+            if (size === 1.5) document.body.classList.add('font-xlarge');
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('theme-bw', 'theme-by', 'theme-bg');
+            if (theme !== 'default') document.body.classList.add('theme-' + theme);
+        }
+
+        function toggleImages() {
+            document.body.classList.toggle('hide-images');
+        }
+
+        function resetAccessibility() {
+            document.body.className = '';
+        }
+    </script>
+</body>
+</html>
